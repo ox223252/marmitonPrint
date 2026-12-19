@@ -1,7 +1,7 @@
 {
 	"manifest_version": 2,
 	"name": "marmitonPrint",
-	"version": "1.2",
+	"version": "1.3",
 
 	"description": "permet d'imprimer une recette Marmiton simplement avec les données essentielles",
 	"homepage_url": "https://github.com/ox223252/marmitonPrint.git",
@@ -12,7 +12,7 @@
 
 	"content_scripts": [
 		{
-			"matches": ["*://*.marmiton.org/*"],
+			"matches": ["*://*.marmiton.org/recettes/*"],
 			"js": ["marmitonPrint.js"],
 			"css":["marmitonPrint.css"]
 		}

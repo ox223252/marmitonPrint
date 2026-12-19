@@ -16,12 +16,12 @@
 
 	let section = document.createElement ( "section" );
 
-	let div = document.createElement ( "div" );
-	section.appendChild ( div );
-	div.style.display = "flex";
-	div.style.height = "150px";
-	div.style.alignItems = "center";
-	div.style.justifyContent = "space-between";
+	let head = document.createElement ( "div" );
+	section.appendChild ( head );
+	head.style.display = "flex";
+	head.style.height = "150px";
+	head.style.alignItems = "center";
+	head.style.justifyContent = "space-between";
 
 	let divIngredients = document.createElement ( "div" );
 	section.appendChild ( divIngredients );
@@ -33,10 +33,11 @@
 
 	let actions = document.createElement ( "ol" );
 	section.appendChild ( actions );
+	actions.style.fontSize = "20px";
+	actions.style.listStyle = "decimal";
+	actions.style.padding = "revert";
 
-	let content = document.getElementById ( "content" );
 	let msg = document.createElement ( "p" );
-
 
 	if ( !content )
 	{
@@ -45,10 +46,12 @@
 
 	try
 	{ // main picture
-		let mainImg = document.getElementById ( "recipe-media-viewer-thumbnail-0" ).cloneNode ( true );
+		let mainImg = document.querySelectorAll ( ".recipe-main-photos__bottom-img" )
+			?.[ 0 ]
+			?.cloneNode ( true );
 		mainImg.style.width = "auto";
 		mainImg.style.height = "150px";
-		div.appendChild ( mainImg );
+		head.appendChild ( mainImg );
 	}
 	catch ( e )
 	{
@@ -57,15 +60,28 @@
 
 	try
 	{ // title
-		let title = content.getElementsByClassName ( "main-title" )[ 0 ].cloneNode ( true );
-		title.style.paddingLeft = "10px";
-		title.style.paddingRight = "10px";
-		title.style.marginBottom = "0";
-		title.style.display = "flex";
-		title.style.flexDirection = "column";
-		let nb = content.getElementsByClassName ( "recipe-ingredients__qt-counter__value" )[ 0 ].value;
-		title.appendChild ( document.createTextNode ( nb + " personnes" ) );
-		div.appendChild ( title );
+		let text = document.querySelectorAll ( ".recipe-page-header__title" )
+			?.[ 0 ]
+			?.innerText;
+
+		let middle = document.createElement ( "div" );
+			middle.style.paddingLeft = "10px";
+			middle.style.paddingRight = "10px";
+			middle.style.marginBottom = "0";
+			middle.style.display = "flex";
+			middle.style.flexDirection = "column";
+			middle.style.fontSize = "30px";
+
+		let title = document.createElement ( "h1" );
+			title.innerText = text;
+		middle.appendChild ( title );
+
+		let nb = document.querySelectorAll ( ".recipe-ingredients__servings-input" )
+			?.[ 0 ]
+			?.value;
+		middle.appendChild ( document.createTextNode ( nb + " personnes" ) );
+
+		head.appendChild ( middle );
 	}
 	catch ( e )
 	{
@@ -74,12 +90,10 @@
 
 	try
 	{ // ingredients
-		let res = content.getElementsByClassName ( "card-ingredient" );
-
-		for ( let r of res )
-		{
-			divIngredients.appendChild ( r.cloneNode ( true ) );
-		}
+		[ ...document.querySelectorAll ( ".card-recipe-ingredient " )]
+			?.map ( el=>{
+				divIngredients.appendChild ( el.cloneNode ( true ) );
+			})
 	}
 	catch ( e )
 	{
@@ -88,13 +102,13 @@
 
 	try
 	{ // actions
-		for ( let a of content.getElementsByClassName ( "recipe-step-list__container" ) )
-		{
-			let li = document.createElement ( "li" );
-			actions.appendChild ( li );
-			a = a.getElementsByTagName ( "p" )[ 0 ];
-			li.appendChild ( document.createTextNode ( a.innerHTML ) );
-		}
+		[ ...document.querySelectorAll ( ".recipe-step" )]
+			?.map ( step=>{
+				let li = document.createElement ( "li" );
+				actions.appendChild ( li );
+				step = step.getElementsByTagName ( "p" )[ 0 ];
+				li.appendChild ( document.createTextNode ( step.innerHTML ) );
+			})
 	}
 	catch ( e )
 	{
@@ -104,7 +118,7 @@
 	try
 	{ // Qr code
 		let qr = document.createElement ( "img" );
-		div.appendChild ( qr );
+		head.appendChild ( qr );
 		qr.src = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data="+encodeURI ( window.location.origin+window.location.pathname );
 	}
 	catch ( e )
